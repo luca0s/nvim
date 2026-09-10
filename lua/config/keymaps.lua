@@ -38,7 +38,7 @@ map("n", "<leader>u", function()
 end)
 
 -- Nvimtree
-map("n", "<leader>e", ":NvimTreeToggle<CR>")
+map("n", "<leader>e", ":Oil<CR>")
 
 -- Telescope
 local builtin = require("telescope.builtin")
@@ -50,27 +50,13 @@ map("n", "<leader>fp", builtin.git_files)
 map("n", "<leader>fb", builtin.buffers)
 map("n", "<leader>fh", builtin.help_tags)
 
--- Terminal
-local term = require("config.terminal")
-
-map({ "n", "t" }, "<C-t>", term.toggle, {
-	silent = true,
-	desc = "Toggle bottom terminal",
-})
-
--- Escape terminal mode without closing the terminal.
-map("t", "<Esc>", [[<C-\><C-n>]], {
-	silent = true,
-	desc = "Leave terminal mode",
-})
-
 -- Lsp
 map("n", "gd", vim.lsp.buf.definition)
 map("n", "gD", vim.lsp.buf.declaration)
-map("n", "ca", function()
+map("n", "<leader>ca", function()
 	local line = vim.api.nvim_win_get_cursor(0)[1] - 1
 
-	vim.lsp.buf.code_action({
+	require("tiny-code-action").code_action({
 		range = {
 			start = { line, 0 },
 			["end"] = { line + 1, 0 },
@@ -87,3 +73,8 @@ map("n", "<leader>bd", ":bdelete<CR>")
 
 -- DBUI
 map("n", "<leader>db", ":DBUIToggle<CR>")
+
+-- Git
+map("n", "<leader>zd", function()
+	require("zdiff").open()
+end, { desc = "Zdiff (uncommitted)" })

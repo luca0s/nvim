@@ -1,19 +1,31 @@
-vim.pack.add({
-	{ src = "https://github.com/nvim-lua/plenary.nvim.git", version = "master" },
-	{ src = "https://github.com/nvim-telescope/telescope.nvim.git", version = "master" },
-	{ src = "https://github.com/nvim-telescope/telescope-ui-select.nvim.git", version = "master" },
-	{ src = "https://github.com/nvim-telescope/telescope-frecency.nvim.git", version = "master" },
-})
+local telescope = require("telescope")
+local actions = require("telescope.actions")
+local code_action = require("tiny-code-action")
 
-require("telescope").setup({
+telescope.setup({
 	defaults = {
-		borderchars = {
-			prompt = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
-			results = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
-			preview = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
+		path_display = { "truncate", "filename_first" },
+		mappings = {
+			i = {
+				["<C-q>"] = actions.send_selected_to_qflist + actions.open_qflist,
+			},
+			n = {
+				["<C-q>"] = actions.send_selected_to_qflist + actions.open_qflist,
+			},
 		},
+	},
+	extensions = {
+		["ui-select"] = require("telescope.themes").get_dropdown({}),
 	},
 })
 
-require("telescope").load_extension("ui-select")
-require("telescope").load_extension("frecency")
+telescope.load_extension("ui-select")
+
+code_action.setup({
+	picker = {
+		"telescope",
+		opts = {
+			layout_strategy = "horizontal",
+		},
+	},
+})
