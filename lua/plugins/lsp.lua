@@ -3,10 +3,8 @@ vim.pack.add({
 	{ src = "https://github.com/mason-org/mason.nvim" },
 	{ src = "https://github.com/mason-org/mason-lspconfig.nvim" },
 	{ src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
-	{ src = "https://github.com/nvim-mini/mini.pick" },
 })
 
-require("mini.pick").setup()
 require("mason").setup()
 require("mason-tool-installer").setup({
 	ensure_installed = {
@@ -14,6 +12,10 @@ require("mason-tool-installer").setup({
 		"stylua",
 		"clangd",
 		"glsl_analyzer",
+		"gopls",
+		"ts_ls",
+		"cssls",
+		"eslint_d",
 	},
 })
 require("mason-lspconfig").setup()

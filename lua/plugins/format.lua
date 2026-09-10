@@ -8,5 +8,9 @@ require("conform").setup({
 		lua = { "stylua", lsp_format = "fallback" },
 		cpp = { "clangd", lsp_format = "prefer" },
 		cmake = { "cmakelang" },
+		go = { "gopls", lsp_format = "prefer" },
+		typescript = { "ts_ls", lsp_format = "prefer" },
+		javascript = { "ts_ls", lsp_format = "prefer" },
+		css = { "css_ls", lsp_format = "prefer" },
 	},
 })

@@ -7,6 +7,11 @@ end
 map("n", "<C-u>", "<C-u>zz")
 map("n", "<C-d>", "<C-d>zz")
 
+map("n", "<left>", ":vertical resize -1<CR>")
+map("n", "<right>", ":vertical resize +1<CR>")
+map("n", "<up>", ":horizontal resize +1<CR>")
+map("n", "<down>", ":horizontal resize -1<CR>")
+
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selected lines up" })
 
@@ -79,3 +84,6 @@ end, {
 map("n", "<C-h>", ":bprevious<CR>")
 map("n", "<C-l>", ":bnext<CR>")
 map("n", "<leader>bd", ":bdelete<CR>")
+
+-- DBUI
+map("n", "<leader>db", ":DBUIToggle<CR>")
