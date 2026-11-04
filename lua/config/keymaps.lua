@@ -12,8 +12,48 @@ map("n", "<right>", ":vertical resize +1<CR>")
 map("n", "<up>", ":horizontal resize +1<CR>")
 map("n", "<down>", ":horizontal resize -1<CR>")
 
-map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
-map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selected lines up" })
+-- idk the normal keymap to move lines did not work anymore
+local function move_selection(delta)
+	local first, last = vim.fn.line("v"), vim.fn.line(".")
+	if first > last then
+		first, last = last, first
+	end
+	if first + delta < 1 or last + delta > vim.api.nvim_buf_line_count(0) then
+		return
+	end
+
+	local escape = vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
+	vim.cmd.normal({ args = { escape }, bang = true })
+	vim.cmd({
+		cmd = "move",
+		range = { first, last },
+		args = { tostring(delta > 0 and last + 1 or first - 2) },
+		mods = { silent = true },
+	})
+	first, last = first + delta, last + delta
+
+	-- Restore the moved lines explicitly instead of relying on the previous visual marks.
+	local function select_lines()
+		vim.api.nvim_win_set_cursor(0, { first, 0 })
+		vim.cmd.normal({ args = { "V" }, bang = true })
+		vim.api.nvim_win_set_cursor(0, { last, 0 })
+	end
+
+	select_lines()
+	local ok, err = pcall(vim.cmd.normal, { args = { "=" }, bang = true })
+	vim.cmd.normal({ args = { escape }, bang = true })
+	select_lines()
+	if not ok then
+		vim.notify(tostring(err), vim.log.levels.WARN)
+	end
+end
+
+map("x", "J", function()
+	move_selection(1)
+end, { desc = "Move selected lines down" })
+map("x", "K", function()
+	move_selection(-1)
+end, { desc = "Move selected lines up" })
 
 map("n", "n", "nzzzv", { desc = "Keeps cursor centered when serching" })
 map("n", "N", "Nzzzv", { desc = "Keeps cursor centered when serching" })
