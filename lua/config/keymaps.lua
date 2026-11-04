@@ -12,8 +12,8 @@ map("n", "<right>", ":vertical resize +1<CR>")
 map("n", "<up>", ":horizontal resize +1<CR>")
 map("n", "<down>", ":horizontal resize -1<CR>")
 
-map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
-map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selected lines up" })
+map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
+map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selected lines up" })
 
 map("n", "n", "nzzzv", { desc = "Keeps cursor centered when serching" })
 map("n", "N", "Nzzzv", { desc = "Keeps cursor centered when serching" })
@@ -37,8 +37,10 @@ map("n", "<leader>u", function()
 	require("undotree").toggle()
 end)
 
--- Nvimtree
-map("n", "<leader>e", ":Oil<CR>")
+-- Oil
+map("n", "<leader>e", function()
+	MiniFiles.open()
+end)
 
 -- Telescope
 local builtin = require("telescope.builtin")
@@ -53,18 +55,7 @@ map("n", "<leader>fh", builtin.help_tags)
 -- Lsp
 map("n", "gd", vim.lsp.buf.definition)
 map("n", "gD", vim.lsp.buf.declaration)
-map("n", "<leader>ca", function()
-	local line = vim.api.nvim_win_get_cursor(0)[1] - 1
-
-	require("tiny-code-action").code_action({
-		range = {
-			start = { line, 0 },
-			["end"] = { line + 1, 0 },
-		},
-	})
-end, {
-	desc = "Code actions for current line",
-})
+map("n", "<leader>ca", require("tiny-code-action").code_action, { desc = "Code actions" })
 
 -- Buffers and Tabs
 map("n", "<C-h>", ":bprevious<CR>")
@@ -78,3 +69,34 @@ map("n", "<leader>db", ":DBUIToggle<CR>")
 map("n", "<leader>zd", function()
 	require("zdiff").open()
 end, { desc = "Zdiff (uncommitted)" })
+
+-- DAP
+
+local dap = require("dap")
+local dv = require("dap-view")
+
+map("n", "<leader>db", dap.toggle_breakpoint)
+map("n", "<leader>dB", function()
+	dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
+end)
+
+-- Watch the expression under the cursor or the visual selection.
+map({ "n", "x" }, "<leader>dw", function()
+	dv.add_expr()
+end)
+
+-- Enter a watch expression manually.
+map("n", "<leader>dW", function()
+	vim.ui.input({ prompt = "Watch expression: " }, function(expr)
+		if expr and expr ~= "" then
+			dv.add_expr(expr)
+		end
+	end)
+end)
+
+-- Execution.
+map("n", "<leader>dc", dap.continue)
+map("n", "<leader>di", dap.step_into)
+map("n", "<leader>do", dap.step_over)
+map("n", "<leader>dO", dap.step_out)
+map("n", "<leader>dq", dv.close)

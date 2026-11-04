@@ -1,7 +1,5 @@
 vim.pack.add({
 	-- File nav
-	{ src = "https://github.com/stevearc/oil.nvim" },
-	{ src = "https://github.com/refractalize/oil-git-status.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope.nvim.git", version = "master" },
 	{ src = "https://github.com/nvim-telescope/telescope-ui-select.nvim.git", version = "master" },
 	{ src = "https://github.com/akinsho/bufferline.nvim.git", version = "main" },
@@ -43,8 +41,12 @@ vim.pack.add({
 
 	-- Undo history
 	{ src = "https://github.com/jiaoshijie/undotree.git", version = "main" },
-
 	{ src = "https://github.com/nvim-lua/plenary.nvim.git", version = "master" },
+
+	-- Debugging
+	--
+	{ src = "https://github.com/mfussenegger/nvim-dap.git", version = "master" },
+	{ src = "https://github.com/igorlfs/nvim-dap-view", version = vim.version.range("1.*") },
 })
 
 require("plugins.blink")
@@ -55,9 +57,9 @@ require("plugins.git")
 require("plugins.lsp")
 require("plugins.lualine")
 require("plugins.mini")
-require("plugins.oil")
 require("plugins.telescope")
 require("plugins.treesitter")
 require("plugins.misc")
 require("plugins.bufferline")
 require("plugins.undotree")
+require("plugins.dap")

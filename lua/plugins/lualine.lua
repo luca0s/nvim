@@ -30,7 +30,6 @@ lualine.setup({
 				sources = { "nvim_workspace_diagnostic" },
 			},
 		},
-		lualine_z = {},
 	},
-	extensions = { "quickfix", "oil" },
+	extensions = { "quickfix" },
 })

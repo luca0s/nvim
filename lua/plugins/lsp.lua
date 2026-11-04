@@ -9,9 +9,14 @@ require("mason-tool-installer").setup({
 		"ts_ls",
 		"cssls",
 		"eslint_d",
+		"jsonls",
+		"elixirls",
+		"mesonlsp",
+		"tinymist",
+		"zls",
+		"neocmakelsp",
 	},
 })
-require("mason-lspconfig").setup()
 
 vim.lsp.config("lua_ls", {
 	settings = {
@@ -34,3 +39,5 @@ vim.lsp.config("lua_ls", {
 		},
 	},
 })
+
+require("mason-lspconfig").setup()
