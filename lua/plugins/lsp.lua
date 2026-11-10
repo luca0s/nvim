@@ -40,4 +40,11 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+-- make ts_ls work on webppl files
+vim.filetype.add({
+	extension = {
+		wppl = "javascript",
+	},
+})
+
 require("mason-lspconfig").setup()
