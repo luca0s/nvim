@@ -40,6 +40,10 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+vim.lsp.config("glsl_analyzer", {
+	filetypes = { "glsl", "vert", "tesc", "tese", "frag", "geom", "comp", "vsh", "fsh" },
+})
+
 -- make ts_ls work on webppl files
 vim.filetype.add({
 	extension = {
@@ -48,3 +52,4 @@ vim.filetype.add({
 })
 
 require("mason-lspconfig").setup()
+vim.lsp.enable("mojo")

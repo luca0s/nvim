@@ -1,4 +1,6 @@
 local languages = {
+	"c",
+	"cpp",
 	"bash",
 	"css",
 	"diff",

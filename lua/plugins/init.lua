@@ -44,9 +44,11 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-lua/plenary.nvim.git", version = "master" },
 
 	-- Debugging
-	--
 	{ src = "https://github.com/mfussenegger/nvim-dap.git", version = "master" },
 	{ src = "https://github.com/igorlfs/nvim-dap-view", version = vim.version.range("1.*") },
+
+	-- Stuff
+	{ src = "https://github.com/chomosuke/typst-preview.nvim.git" },
 })
 
 require("plugins.blink")
