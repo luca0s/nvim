@@ -9,3 +9,4 @@ vim.o.undofile = true
 vim.o.updatetime = 300
 vim.o.cursorline = true
 vim.o.scrolloff = 10
+vim.opt.fileformats = { "unix", "dos" }
